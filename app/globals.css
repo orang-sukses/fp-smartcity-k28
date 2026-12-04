@@ -16,7 +16,7 @@
 @keyframes fade-rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -24,21 +24,71 @@
   }
 }
 
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
 .animate-fade-rise {
   opacity: 0;
-  animation: fade-rise 0.8s ease-out forwards;
+  animation: fade-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-delay-0 {
   animation-delay: 0s;
 }
 
+.animate-delay-150 {
+  animation-delay: 0.15s;
+}
+
 .animate-delay-200 {
   animation-delay: 0.2s;
 }
 
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+
 .animate-delay-400 {
   animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-rise {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Subtle custom scrollbar for internal panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }
 
 body {

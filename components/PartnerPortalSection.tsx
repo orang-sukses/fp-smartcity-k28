@@ -78,8 +78,8 @@ export function PartnerPortalSection({
       <div className="rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#000000] px-3 py-1 text-xs font-medium text-[#ffffff]">
-              <Building2 className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f172a] px-3 py-1 text-xs font-medium text-white">
+              <Building2 className="h-3.5 w-3.5 text-emerald-400" />
               <span>Portal Industri (KADIN/Apindo), UMKM &amp; BKK Kampus</span>
             </div>
             <h1 className="mt-3 font-serif text-3xl font-normal tracking-tight text-[#0f172a] sm:text-4xl">
@@ -124,14 +124,14 @@ export function PartnerPortalSection({
           </div>
 
           {submittedMsg && (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-[#0f172a]">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs text-emerald-950">
               <p className="font-medium">{submittedMsg}</p>
               <button
                 type="button"
                 onClick={onGoToTalent}
-                className="mt-2 inline-flex items-center gap-1 font-medium text-[#0f172a] underline"
+                className="mt-2 inline-flex items-center gap-1 font-semibold text-emerald-800 underline hover:text-emerald-950"
               >
-                Lihat hasil Match Score di Portal Talenta &amp; AI
+                Lihat hasil Match Score di Portal Talenta &amp; AI →
               </button>
             </div>
           )}
@@ -174,7 +174,7 @@ export function PartnerPortalSection({
               <select
                 value={kecamatan}
                 onChange={(e) => setKecamatan(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a]"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a] focus:border-[#0f172a] focus:outline-none"
               >
                 {KECAMATAN_LIST.map((k) => (
                   <option key={k.id} value={k.name}>
@@ -194,7 +194,7 @@ export function PartnerPortalSection({
                     e.target.value as "SMA/SMK" | "D3" | "S1" | "D3/S1"
                   )
                 }
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a]"
+                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a] focus:border-[#0f172a] focus:outline-none"
               >
                 <option value="SMA/SMK">SMA / SMK</option>
                 <option value="D3">Diploma (D3)</option>
@@ -229,8 +229,8 @@ export function PartnerPortalSection({
                     onClick={() => toggleSkill(skill)}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       active
-                        ? "bg-[#000000] text-[#ffffff]"
-                        : "border border-slate-200 bg-slate-50 text-[hsl(215,25%,32%)] hover:bg-slate-100"
+                        ? "bg-[#0f172a] text-white"
+                        : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
                     }`}
                   >
                     {active ? "✓ " : "+ "}
@@ -243,7 +243,7 @@ export function PartnerPortalSection({
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#000000] px-[24px] py-[12px] text-[14px] font-medium text-[#ffffff] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-[14px] font-medium text-white shadow-xs transition-all duration-200 hover:bg-slate-800 active:scale-[0.99]"
           >
             <PlusCircle className="h-4 w-4" />
             <span>Publikasikan Lowongan Terverifikasi</span>
@@ -331,7 +331,7 @@ export function PartnerPortalSection({
 
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#000000] px-3 py-0.5 text-[11px] font-medium text-[#ffffff]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
               Fase 1 • Bulan 1–4
             </span>
             <h3 className="mt-3 font-serif text-xl font-normal text-[#0f172a]">
@@ -345,7 +345,7 @@ export function PartnerPortalSection({
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#000000] px-3 py-0.5 text-[11px] font-medium text-[#ffffff]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
               Fase 2 • Bulan 5–7
             </span>
             <h3 className="mt-3 font-serif text-xl font-normal text-[#0f172a]">
@@ -360,7 +360,7 @@ export function PartnerPortalSection({
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#000000] px-3 py-0.5 text-[11px] font-medium text-[#ffffff]">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
               Fase 3 • Bulan 8–12
             </span>
             <h3 className="mt-3 font-serif text-xl font-normal text-[#0f172a]">

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { STalentProvider } from "@/components/STalentProvider";
+import { EditorialNavbar } from "@/components/EditorialNavbar";
+import { Footer } from "@/components/Footer";
 
 const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
@@ -20,7 +23,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "S-Talent AI® | Platform Smart Job Matching & Talent Analytics Kota Semarang",
+  title: {
+    default:
+      "S-Talent AI® | Platform Smart Job Matching & Talent Analytics Kota Semarang",
+    template: "%s | S-Talent AI® Semarang",
+  },
   description:
     "Platform Smart Economy Kota Semarang berbasis AI (Cosine Similarity & NLP) dan Talent Analytics GIS 16 Kecamatan untuk mengatasi pengangguran terdidik.",
 };
@@ -31,8 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="id"
       className={`${instrumentSerif.variable} ${inter.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-[#0f172a] font-sans selection:bg-slate-900 selection:text-white">
-        {children}
+      <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#0f172a] font-sans selection:bg-slate-900 selection:text-white">
+        <STalentProvider>
+          <EditorialNavbar />
+          <div className="flex flex-1 flex-col">{children}</div>
+          <Footer />
+        </STalentProvider>
       </body>
     </html>
   );
