@@ -117,3 +117,4 @@ export function EditorialHero({ onSelectSection }: EditorialHeroProps) {
     </section>
   );
 }
+

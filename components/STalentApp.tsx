@@ -38,13 +38,16 @@ export function STalentApp() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-white text-[#0f172a]">
       <EditorialHero onSelectSection={handleHeroSelect} />
 
-      <div id="platform-workspace" className="flex flex-1 flex-col">
+      <div id="platform-workspace" className="flex flex-1 flex-col bg-slate-50/70">
         <Navbar activeTab={activeTab} onTabChange={handleTabChange} />
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <main
+          key={activeTab}
+          className="animate-fade-rise mx-auto w-full max-w-[1280px] flex-1 px-8 py-12"
+        >
           {activeTab === "overview" && (
             <OverviewSection onNavigate={handleTabChange} />
           )}

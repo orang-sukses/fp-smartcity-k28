@@ -11,25 +11,25 @@ const CLUSTER_COLORS: Record<
   prioritas: {
     fill: "#DC2626",
     stroke: "#991B1B",
-    badge: "bg-red-50 text-red-700 ring-red-200",
+    badge: "bg-red-50 text-red-800 ring-red-200",
     dot: "bg-red-600",
   },
   industri: {
-    fill: "#2563EB",
-    stroke: "#1E40AF",
-    badge: "bg-blue-50 text-blue-700 ring-blue-200",
-    dot: "bg-blue-600",
+    fill: "#0F172A",
+    stroke: "#020617",
+    badge: "bg-slate-100 text-[#0f172a] ring-slate-300",
+    dot: "bg-[#0f172a]",
   },
   kampus: {
     fill: "#059669",
     stroke: "#065F46",
-    badge: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    badge: "bg-emerald-50 text-emerald-800 ring-emerald-200",
     dot: "bg-emerald-600",
   },
   penyangga: {
     fill: "#D97706",
     stroke: "#92400E",
-    badge: "bg-amber-50 text-amber-700 ring-amber-200",
+    badge: "bg-amber-50 text-amber-800 ring-amber-200",
     dot: "bg-amber-600",
   },
 };
@@ -49,13 +49,13 @@ export function SemarangGisMap() {
   return (
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Map Canvas */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs lg:col-span-7 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-7 sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-bold text-slate-900">
+            <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
               Peta GIS Spasial: 16 Kecamatan Kota Semarang
             </h3>
-            <p className="text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
               Klik titik kecamatan untuk melihat konsentrasi pencari kerja &amp; rekomendasi BLK
             </p>
           </div>
@@ -70,10 +70,10 @@ export function SemarangGisMap() {
                 key={btn.id}
                 type="button"
                 onClick={() => setFilter(btn.id as typeof filter)}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${
                   filter === btn.id
-                    ? "bg-slate-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-[#000000] text-[#ffffff]"
+                    : "border border-slate-200 bg-slate-50 text-[hsl(215,25%,32%)] hover:bg-slate-100"
                 }`}
               >
                 {btn.label}
@@ -82,7 +82,6 @@ export function SemarangGisMap() {
           </div>
         </div>
 
-        {/* Schematic SVG GIS Map */}
         <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
           <svg
             viewBox="0 0 500 360"
@@ -90,7 +89,6 @@ export function SemarangGisMap() {
             role="img"
             aria-label="Peta Spasial 16 Kecamatan Kota Semarang"
           >
-            {/* Background Grid & Coastline */}
             <defs>
               <pattern
                 id="gis-grid"
@@ -108,21 +106,19 @@ export function SemarangGisMap() {
             </defs>
             <rect width="500" height="360" fill="url(#gis-grid)" />
 
-            {/* Laut Jawa (North) */}
             <path
               d="M 0 0 L 500 0 L 500 62 Q 390 78 270 68 Q 140 85 0 70 Z"
-              fill="#E0F2FE"
+              fill="#F1F5F9"
             />
             <text
               x="250"
               y="30"
               textAnchor="middle"
-              className="fill-sky-700 text-[11px] font-semibold tracking-widest uppercase"
+              className="fill-[#0f172a] text-[10px] font-medium tracking-widest uppercase"
             >
               Laut Jawa • Koridor Pelabuhan Tanjungmas
             </text>
 
-            {/* Semarang Boundary Silhouette */}
             <path
               d="M 35 88 Q 140 82 260 72 Q 390 75 455 95 L 448 215 Q 405 310 340 322 L 245 332 L 155 320 L 62 295 L 42 185 Z"
               fill="#FFFFFF"
@@ -131,7 +127,6 @@ export function SemarangGisMap() {
               strokeDasharray="4 3"
             />
 
-            {/* Connecting Corridor Lines */}
             <line
               x1="82"
               y1="112"
@@ -169,7 +164,6 @@ export function SemarangGisMap() {
               strokeDasharray="3 3"
             />
 
-            {/* Kecamatan Nodes */}
             {visibleList.map((kec) => {
               const colors = CLUSTER_COLORS[kec.cluster];
               const isSelected = kec.id === selected.id;
@@ -195,7 +189,7 @@ export function SemarangGisMap() {
                     cy={kec.cy}
                     r={kec.r}
                     fill={colors.fill}
-                    fillOpacity={isSelected ? 0.95 : 0.78}
+                    fillOpacity={isSelected ? 0.95 : 0.8}
                     stroke={isSelected ? "#0F172A" : "#FFFFFF"}
                     strokeWidth={isSelected ? 2.5 : 1.5}
                   />
@@ -203,7 +197,7 @@ export function SemarangGisMap() {
                     x={kec.cx}
                     y={kec.cy + 3}
                     textAnchor="middle"
-                    className="fill-white text-[9px] font-bold pointer-events-none"
+                    className="pointer-events-none fill-white text-[9px] font-bold"
                   >
                     {kec.verifiedJobs}
                   </text>
@@ -211,8 +205,8 @@ export function SemarangGisMap() {
                     x={kec.cx}
                     y={kec.cy + kec.r + 12}
                     textAnchor="middle"
-                    className={`text-[9.5px] font-semibold pointer-events-none ${
-                      isSelected ? "fill-slate-900" : "fill-slate-600"
+                    className={`pointer-events-none text-[9.5px] font-medium ${
+                      isSelected ? "fill-[#0f172a]" : "fill-slate-600"
                     }`}
                   >
                     {kec.name}
@@ -223,19 +217,18 @@ export function SemarangGisMap() {
           </svg>
         </div>
 
-        {/* Legend */}
-        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-slate-600">
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-[hsl(215,25%,32%)]">
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-red-600" />
-            <span>Prioritas Intervensi Tinggi (Padat)</span>
+            <span>Prioritas Intervensi Tinggi</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
-            <span>Klaster Kawasan Industri (KIW/Genuk)</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#0f172a]" />
+            <span>Klaster Industri (KIW/Genuk)</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-600" />
-            <span>Klaster Kampus &amp; Tumbuh Cepat</span>
+            <span>Klaster Kampus</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-amber-600" />
@@ -245,12 +238,12 @@ export function SemarangGisMap() {
       </div>
 
       {/* Inspector Panel */}
-      <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs lg:col-span-5 sm:p-6">
+      <div className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 sm:p-6">
         <div>
           <div className="flex items-start justify-between gap-2">
             <div>
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${
                   CLUSTER_COLORS[selected.cluster].badge
                 }`}
               >
@@ -261,75 +254,74 @@ export function SemarangGisMap() {
                 />
                 {selected.clusterLabel}
               </span>
-              <h4 className="mt-3 text-xl font-bold text-slate-900">
+              <h4 className="mt-3 font-serif text-3xl font-normal text-[#0f172a]">
                 Kecamatan {selected.name}
               </h4>
             </div>
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 text-slate-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-[#0f172a]">
               <MapPin className="h-5 w-5" />
             </div>
           </div>
 
           {selected.growthNote && (
-            <div className="mt-3 flex items-center gap-2 rounded-lg bg-sky-50 px-3 py-2 text-xs font-medium text-sky-800 ring-1 ring-sky-200">
-              <AlertTriangle className="h-4 w-4 shrink-0 text-sky-600" />
+            <div className="mt-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-[#0f172a]">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-[#0f172a]" />
               <span>{selected.growthNote}</span>
             </div>
           )}
 
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+              <div className="flex items-center gap-1.5 text-xs text-[hsl(215,25%,32%)]">
                 <Users className="h-3.5 w-3.5" />
                 <span>Pencari Kerja Terdidik</span>
               </div>
-              <p className="mt-1 font-mono text-xl font-bold text-slate-900">
+              <p className="mt-1 font-serif text-2xl font-normal text-[#0f172a]">
                 {selected.jobSeekers.toLocaleString("id-ID")}
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[hsl(215,25%,32%)]">
                 Kepadatan: {selected.density}
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+              <div className="flex items-center gap-1.5 text-xs text-[hsl(215,25%,32%)]">
                 <Briefcase className="h-3.5 w-3.5" />
                 <span>Lowongan Terverifikasi</span>
               </div>
-              <p className="mt-1 font-mono text-xl font-bold text-sky-700">
+              <p className="mt-1 font-serif text-2xl font-normal text-[#0f172a]">
                 {selected.verifiedJobs.toLocaleString("id-ID")}
               </p>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-[hsl(215,25%,32%)]">
                 Rasio Terserap: {Math.round((selected.verifiedJobs / selected.jobSeekers) * 100)}%
               </p>
             </div>
           </div>
 
           <div className="mt-4 space-y-3">
-            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[hsl(215,25%,32%)]">
                 Skill Gap Dominan
               </p>
-              <p className="mt-1 text-sm font-semibold text-slate-900">
+              <p className="mt-1 text-sm font-medium text-[#0f172a]">
                 {selected.topSkillGap}
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-emerald-800">
+            <div className="rounded-xl border border-slate-200 bg-[hsl(201,100%,13%)] p-3.5 text-white">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-300">
                 <GraduationCap className="h-4 w-4" />
                 <span>Intervensi BLK Disnaker</span>
               </div>
-              <p className="mt-1 text-sm font-semibold text-slate-900">
+              <p className="mt-1 text-sm font-medium text-white">
                 {selected.blkRecommendation}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Quick Selector Chips */}
         <div className="mt-5 border-t border-slate-100 pt-4">
-          <p className="mb-2 text-xs font-medium text-slate-500">
+          <p className="mb-2 text-xs font-medium text-[hsl(215,25%,32%)]">
             Pilih cepat kecamatan prioritas:
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -342,10 +334,10 @@ export function SemarangGisMap() {
                     key={id}
                     type="button"
                     onClick={() => setSelectedId(id)}
-                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       selected.id === id
-                        ? "bg-slate-900 text-white"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        ? "bg-[#000000] text-[#ffffff]"
+                        : "border border-slate-200 bg-slate-50 text-[#0f172a] hover:bg-slate-100"
                     }`}
                   >
                     {item.name}
@@ -359,4 +351,3 @@ export function SemarangGisMap() {
     </div>
   );
 }
-

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  BrainCircuit,
   BarChart3,
   Briefcase,
   Building2,
@@ -31,33 +30,28 @@ export function Navbar({ activeTab, onTabChange }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand */}
-        <button
-          type="button"
-          onClick={() => onTabChange("overview")}
-          className="flex items-center gap-3 text-left focus:outline-none"
-        >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-sky-400 shadow-sm">
-            <BrainCircuit className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-base font-bold tracking-tight text-slate-900">
-                S-TALENT AI
-              </span>
-              <span className="rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-semibold text-sky-700 ring-1 ring-sky-200">
-                Kota Semarang
-              </span>
-            </div>
-            <p className="text-xs text-slate-500">
-              Smart Economy • Disnaker &amp; Diskominfo
+      <div className="mx-auto grid max-w-[1280px] grid-cols-2 items-center px-8 py-5 lg:grid-cols-12">
+        {/* Left Col: Instrument Serif Brand */}
+        <div className="flex items-center justify-start lg:col-span-3">
+          <button
+            type="button"
+            onClick={() => onTabChange("overview")}
+            className="text-left focus:outline-none"
+          >
+            <span className="font-serif text-[28px] font-normal leading-none tracking-tight text-[#0f172a]">
+              S-Talent AI<sup className="ml-0.5 text-[13px]">®</sup>
+            </span>
+            <p className="mt-1 text-[11px] font-medium tracking-wide text-[hsl(215,25%,32%)]">
+              Kota Semarang • Smart Economy
             </p>
-          </div>
-        </button>
+          </button>
+        </div>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Navigasi Utama">
+        {/* Center Col: Desktop Nav */}
+        <nav
+          className="hidden items-center justify-center gap-6 lg:col-span-6 lg:flex"
+          aria-label="Navigasi Utama"
+        >
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
@@ -66,30 +60,30 @@ export function Navbar({ activeTab, onTabChange }: NavbarProps) {
                 key={item.id}
                 type="button"
                 onClick={() => onTabChange(item.id)}
-                className={`flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium transition-all duration-300 ${
                   isActive
-                    ? "bg-slate-900 text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-[#000000] text-[#ffffff]"
+                    : "text-[#0f172a] hover:bg-slate-100"
                 }`}
               >
-                <Icon className="h-4 w-4" />
-                <span>{item.label}</span>
+                <Icon className="h-3.5 w-3.5" />
+                <span className="whitespace-nowrap">{item.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Status Pill + Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 sm:flex">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+        {/* Right Col: Status + Mobile Toggle */}
+        <div className="flex items-center justify-end gap-3 lg:col-span-3">
+          <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-[hsl(215,25%,32%)] sm:flex">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#0f172a]" />
             <span>UU PDP AES-256 • SLA 99,5%</span>
           </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 lg:hidden"
+            className="inline-flex items-center justify-center rounded-full border border-slate-200 p-2 text-[#0f172a] hover:bg-slate-100 lg:hidden"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -99,8 +93,8 @@ export function Navbar({ activeTab, onTabChange }: NavbarProps) {
 
       {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden">
-          <div className="flex flex-col gap-1">
+        <div className="border-t border-slate-200 bg-white px-8 py-4 lg:hidden">
+          <div className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
@@ -112,10 +106,10 @@ export function Navbar({ activeTab, onTabChange }: NavbarProps) {
                     onTabChange(item.id);
                     setMobileOpen(false);
                   }}
-                  className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                  className={`flex items-center gap-2.5 rounded-full px-4 py-2.5 text-[14px] font-medium transition-colors ${
                     isActive
-                      ? "bg-slate-900 text-white"
-                      : "text-slate-700 hover:bg-slate-100"
+                      ? "bg-[#000000] text-[#ffffff]"
+                      : "text-[#0f172a] hover:bg-slate-100"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -129,4 +123,3 @@ export function Navbar({ activeTab, onTabChange }: NavbarProps) {
     </header>
   );
 }
-
