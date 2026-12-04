@@ -9,14 +9,11 @@ import {
   SMART_CITY_PILLARS,
   TPT_TREND,
 } from "@/lib/stalent-data";
-import { ActiveTab } from "./Navbar";
+import { ActiveTab } from "./EditorialNavbar";
 import {
   ArrowRight,
   Award,
-  BarChart3,
-  Briefcase,
   CheckCircle2,
-  Cpu,
   Database,
   Layers,
   Lock,
@@ -34,118 +31,107 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
 
   return (
-    <div className="space-y-12">
-      {/* Editorial Executive Summary Banner */}
-      <section className="rounded-3xl border border-slate-200 bg-[hsl(201,100%,13%)] px-6 py-10 text-white sm:px-10 sm:py-12">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+    <div className="space-y-16">
+      {/* Editorial Intro + Clean 4-Metric Strip (No clunky dark SaaS box) */}
+      <section className="border-b border-slate-200 pb-14">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1 text-xs font-medium text-slate-200">
-              <Cpu className="h-3.5 w-3.5" />
-              <span>Pilar Utama Smart Economy • Kota Semarang</span>
-            </div>
-            <h1 className="mt-4 font-serif text-4xl font-normal leading-[0.98] tracking-[-1.2px] text-white sm:text-5xl">
-              Menjembatani Paradoks SDM Semarang dengan{" "}
-              <em className="not-italic text-slate-200 underline decoration-white/30 underline-offset-8">
-                S-Talent AI
-              </em>
-            </h1>
-            <p className="mt-4 max-w-2xl text-[16px] leading-[1.625] text-slate-300">
-              Kota Semarang meraih IPM{" "}
-              <span className="font-medium text-white">85,80</span> (Sangat Tinggi),
-              namun masih menghadapi Tingkat Pengangguran Terbuka{" "}
-              <span className="font-medium text-white">5,65%</span> (±56.228–62.278
-              jiwa) akibat <span className="italic">job mismatch</span>. S-Talent AI
-              menghadirkan pencocokan kerja berbasis{" "}
-              <span className="font-medium text-white">
-                Cosine Similarity &amp; NLP
-              </span>
-              , pelatihan BLK Disnaker otomatis, dan analitik GIS 16 kecamatan.
+            <p className="text-xs font-medium tracking-[0.2em] text-[hsl(215,25%,32%)] uppercase">
+              01 / Pilar Smart Economy — Kota Semarang
             </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => onNavigate("talenta")}
-                className="inline-flex items-center gap-2 rounded-full bg-[#000000] px-[28px] py-[13px] text-[14px] font-medium text-[#ffffff] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
-              >
-                <Briefcase className="h-4 w-4" />
-                <span>Coba Simulasi AI Job Matching</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate("analytics")}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-[24px] py-[12px] text-[14px] font-medium text-white transition-transform duration-300 ease-in-out hover:scale-[1.03]"
-              >
-                <BarChart3 className="h-4 w-4" />
-                <span>Buka Dashboard GIS 16 Kecamatan</span>
-              </button>
-            </div>
+            <h2 className="mt-3 font-serif text-4xl font-normal leading-[0.98] tracking-[-1.4px] text-[#0f172a] sm:text-5xl">
+              Menjembatani Paradoks SDM Semarang dengan{" "}
+              <em className="not-italic">Presisi AI</em>
+            </h2>
+            <p className="mt-4 max-w-2xl text-[17px] font-normal leading-[1.625] text-[hsl(215,25%,32%)]">
+              Kota Semarang mencatat IPM{" "}
+              <span className="font-medium text-[#0f172a]">85,80</span> (Sangat
+              Tinggi), namun Tingkat Pengangguran Terbuka masih berada di angka{" "}
+              <span className="font-medium text-[#0f172a]">5,65%</span>{" "}
+              (±56.228–62.278 jiwa) akibat ketidaksesuaian kompetensi. S-Talent AI
+              menyatukan pencocokan kerja Cosine Similarity, pelatihan BLK, dan
+              peta spasial 16 kecamatan.
+            </p>
           </div>
 
-          {/* Summary Scorecard */}
-          <div className="rounded-2xl border border-white/15 bg-white/5 p-5 backdrop-blur-xs lg:col-span-5">
-            <div className="flex items-center justify-between border-b border-white/15 pb-3">
-              <span className="text-xs font-medium tracking-widest text-slate-300 uppercase">
-                Ringkasan Target &amp; Kinerja
-              </span>
-              <span className="rounded-full bg-white px-3 py-0.5 text-xs font-medium text-[#0f172a]">
-                AHP Rank 1 (4,30)
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+            <button
+              type="button"
+              onClick={() => onNavigate("talenta")}
+              className="inline-flex items-center gap-2 rounded-full bg-[#000000] px-[24px] py-[12px] text-[14px] font-medium text-[#ffffff] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
+            >
+              <span>Simulasi AI Job Matching</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate("analytics")}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-[24px] py-[12px] text-[14px] font-medium text-[#0f172a] transition-transform duration-300 ease-in-out hover:scale-[1.03]"
+            >
+              <span>Dashboard GIS 16 Kec.</span>
+            </button>
+          </div>
+        </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <p className="text-xs text-slate-300">IPM Kota Semarang (2025)</p>
-                <p className="mt-1 font-serif text-3xl font-normal text-white">
-                  {MACRO_STATS.ipmSemarang.toFixed(2).replace(".", ",")}
-                </p>
-                <p className="text-[11px] text-slate-300">
-                  +11,03 vs Jateng (74,77)
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <p className="text-xs text-slate-300">TPT Kota Semarang</p>
-                <p className="mt-1 font-serif text-3xl font-normal text-white">
-                  {MACRO_STATS.tptPercent.toFixed(2).replace(".", ",")}%
-                </p>
-                <p className="text-[11px] text-slate-300">
-                  56.228 – 62.278 jiwa
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <p className="text-xs text-slate-300">Kapasitas &amp; Beban Puncak</p>
-                <p className="mt-1 font-serif text-3xl font-normal text-white">
-                  100.000
-                </p>
-                <p className="text-[11px] text-slate-300">
-                  &lt; 2 dtk @ 1.000 users
-                </p>
-              </div>
-              <div className="rounded-xl border border-white/10 bg-white/5 p-3.5">
-                <p className="text-xs text-slate-300">Keamanan &amp; SLA</p>
-                <p className="mt-1 font-serif text-3xl font-normal text-white">
-                  99,5%
-                </p>
-                <p className="text-[11px] text-slate-300">
-                  AES-256 • UU PDP 27/2022
-                </p>
-              </div>
-            </div>
+        {/* 4 Editorial Metrics */}
+        <div className="mt-12 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 lg:grid-cols-4">
+          <div>
+            <p className="text-xs font-medium text-[hsl(215,25%,32%)]">
+              IPM Kota Semarang (2025)
+            </p>
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
+              {MACRO_STATS.ipmSemarang.toFixed(2).replace(".", ",")}
+            </p>
+            <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
+              +11,03 poin di atas Jateng (74,77)
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-[hsl(215,25%,32%)]">
+              Tingkat Pengangguran Terbuka
+            </p>
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
+              {MACRO_STATS.tptPercent.toFixed(2).replace(".", ",")}%
+            </p>
+            <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
+              56.228 – 62.278 jiwa angkatan kerja
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-[hsl(215,25%,32%)]">
+              Kapasitas &amp; Beban Puncak
+            </p>
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
+              100.000
+            </p>
+            <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
+              Respon &lt; 2 detik @ 1.000 concurrent
+            </p>
+          </div>
+          <div>
+            <p className="text-xs font-medium text-[hsl(215,25%,32%)]">
+              Ketersediaan &amp; Keamanan
+            </p>
+            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
+              99,5%
+            </p>
+            <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
+              AES-256 • UU PDP No. 27/2022
+            </p>
           </div>
         </div>
       </section>
 
       {/* Macro Paradox & TPT Trend + APKL/USG */}
-      <section className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
+      <section className="grid gap-8 lg:grid-cols-12">
+        <div className="rounded-2xl border border-slate-200 bg-white p-7 lg:col-span-5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
-                Tren Historis TPT Kota Semarang (2020–2025)
-              </h2>
+              <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+                Tren Historis TPT (2020–2025)
+              </h3>
               <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
-                Pertumbuhan ekonomi 6,49% belum menyerap lulusan terdidik secara linear
+                Pertumbuhan ekonomi 6,49% belum menyerap lulusan secara linear
               </p>
             </div>
             <TrendingUp className="h-5 w-5 text-[#0f172a]" />
@@ -165,14 +151,14 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
                     {row.tpt.toFixed(2).replace(".", ",")}%
                   </span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                   <div
                     className={`h-full rounded-full ${
                       row.year === "2025"
                         ? "bg-[#0f172a]"
                         : row.year === "2021"
-                        ? "bg-slate-700"
-                        : "bg-slate-400"
+                        ? "bg-slate-600"
+                        : "bg-slate-300"
                     }`}
                     style={{ width: `${Math.min(100, (row.tpt / 10) * 100)}%` }}
                   />
@@ -184,31 +170,31 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
           <div className="mt-6 grid grid-cols-3 gap-2 border-t border-slate-200 pt-4 text-center">
             <div>
               <p className="text-[11px] text-[hsl(215,25%,32%)]">UHH</p>
-              <p className="font-mono text-sm font-semibold text-[#0f172a]">
+              <p className="font-mono text-sm font-medium text-[#0f172a]">
                 78,72 th
               </p>
             </div>
             <div>
               <p className="text-[11px] text-[hsl(215,25%,32%)]">RLS</p>
-              <p className="font-mono text-sm font-semibold text-[#0f172a]">
+              <p className="font-mono text-sm font-medium text-[#0f172a]">
                 11,11 th
               </p>
             </div>
             <div>
               <p className="text-[11px] text-[hsl(215,25%,32%)]">HLS</p>
-              <p className="font-mono text-sm font-semibold text-[#0f172a]">
+              <p className="font-mono text-sm font-medium text-[#0f172a]">
                 15,58 th
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7">
+        <div className="rounded-2xl border border-slate-200 bg-white p-7 lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
-                Penyaringan APKL &amp; Pemeringkatan USG (Core Issue)
-              </h2>
+              <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+                Penyaringan APKL &amp; Pemeringkatan USG
+              </h3>
               <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
                 Metode Observe–Explore–Validate–Frame terhadap profil Kota Semarang
               </p>
@@ -231,7 +217,7 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
                 {APKL_USG_ISSUES.map((issue) => (
                   <tr
                     key={issue.code}
-                    className={issue.isCore ? "bg-slate-50" : ""}
+                    className={issue.isCore ? "bg-slate-50/80" : ""}
                   >
                     <td className="py-3.5 pr-3 font-mono text-xs font-semibold text-[#0f172a]">
                       {issue.code}
@@ -275,11 +261,11 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
       </section>
 
       {/* AHP & WDM + Smart City Pillars */}
-      <section className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5">
-          <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+      <section className="grid gap-8 lg:grid-cols-12">
+        <div className="rounded-2xl border border-slate-200 bg-white p-7 lg:col-span-5">
+          <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
             Pemilihan Solusi AHP (CR = 0,05) &amp; WDM
-          </h2>
+          </h3>
           <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
             Bobot: Kinerja AI (30%), Keamanan UU PDP (25%), Biaya (15%), Reliabilitas (15%), Implementasi (15%)
           </p>
@@ -290,7 +276,7 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
                 key={alt.name}
                 className={`rounded-xl border p-4 ${
                   alt.selected
-                    ? "border-[#0f172a] bg-slate-50"
+                    ? "border-[#0f172a] bg-slate-50/70"
                     : "border-slate-200 bg-white"
                 }`}
               >
@@ -324,26 +310,26 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7">
-          <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+        <div className="rounded-2xl border border-slate-200 bg-white p-7 lg:col-span-7">
+          <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
             Sinergi Pilar Kota Cerdas Indonesia
-          </h2>
+          </h3>
           <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
             Berakar pada Smart Economy dengan dukungan Smart Governance, Smart Society, dan Smart Branding
           </p>
 
-          <div className="mt-5 grid gap-3.5 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {SMART_CITY_PILLARS.map((item) => (
               <div
                 key={item.pilar}
                 className={`rounded-xl border p-4 ${
                   item.status === "Pilar Utama"
-                    ? "border-[#0f172a] bg-slate-50"
+                    ? "border-[#0f172a] bg-slate-50/70"
                     : "border-slate-200 bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-serif text-lg font-normal text-[#0f172a]">
+                  <span className="font-serif text-xl font-normal text-[#0f172a]">
                     {item.pilar}
                   </span>
                   <span
@@ -366,14 +352,14 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
       </section>
 
       {/* Interactive 4-Layer Architecture */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="rounded-2xl border border-slate-200 bg-white p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
-              Arsitektur Sistem Empat Lapis (Managed Public Cloud Jakarta)
-            </h2>
+            <h3 className="font-serif text-3xl font-normal tracking-tight text-[#0f172a]">
+              Arsitektur Sistem Empat Lapis
+            </h3>
             <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
-              Pilih setiap lapisan untuk melihat komponen teknologi &amp; integrasi end-to-end
+              Managed Public Cloud Region Jakarta — pilih lapisan untuk melihat spesifikasi
             </p>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-[#0f172a]">
@@ -399,13 +385,7 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
                       : "border-slate-200 bg-slate-50 text-[#0f172a] hover:bg-slate-100"
                   }`}
                 >
-                  <div
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
-                      isSelected
-                        ? "bg-white text-[#0f172a]"
-                        : "bg-white text-[#0f172a] border border-slate-200"
-                    }`}
-                  >
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0f172a]">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
@@ -423,10 +403,10 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
             })}
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 lg:col-span-7">
-            <h3 className="font-serif text-xl font-normal text-[#0f172a]">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-7">
+            <h4 className="font-serif text-2xl font-normal text-[#0f172a]">
               {ARCHITECTURE_LAYERS[activeLayerIdx].layer}
-            </h3>
+            </h4>
             <p className="text-xs text-[hsl(215,25%,32%)]">
               {ARCHITECTURE_LAYERS[activeLayerIdx].subtitle}
             </p>
@@ -438,9 +418,9 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
                 >
                   <div className="flex items-center gap-2">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0f172a]" />
-                    <h4 className="text-sm font-medium text-[#0f172a]">
+                    <h5 className="text-sm font-medium text-[#0f172a]">
                       {item.title}
-                    </h4>
+                    </h5>
                   </div>
                   <p className="mt-1.5 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
                     {item.desc}
@@ -453,12 +433,12 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
       </section>
 
       {/* Flowchart End-to-End Summary */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <div className="mb-5 flex items-center justify-between">
+      <section className="rounded-2xl border border-slate-200 bg-white p-7">
+        <div className="mb-6 flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
-              Alur Kerja Sistem End-to-End (Flowchart S-Talent AI)
-            </h2>
+            <h3 className="font-serif text-3xl font-normal tracking-tight text-[#0f172a]">
+              Alur Kerja End-to-End S-Talent AI
+            </h3>
             <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
               Ambang batas keputusan AI: Match Score ≥ 75% (Lamar Instan) vs &lt; 75% (Upskilling BLK Disnaker)
             </p>
@@ -466,7 +446,7 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
           <Users className="h-5 w-5 text-[#0f172a]" />
         </div>
 
-        <div className="grid gap-3 md:grid-cols-5">
+        <div className="grid gap-4 md:grid-cols-5">
           {[
             {
               step: "01",
@@ -501,9 +481,9 @@ export function OverviewSection({ onNavigate }: OverviewSectionProps) {
               <span className="inline-block rounded-full bg-[#000000] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#ffffff]">
                 Tahap {node.step}
               </span>
-              <h3 className="mt-3 font-serif text-lg font-normal text-[#0f172a]">
+              <h4 className="mt-3 font-serif text-lg font-normal text-[#0f172a]">
                 {node.title}
-              </h3>
+              </h4>
               <p className="mt-1 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
                 {node.desc}
               </p>

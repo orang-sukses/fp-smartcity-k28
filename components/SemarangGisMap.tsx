@@ -308,12 +308,12 @@ export function SemarangGisMap() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-[hsl(201,100%,13%)] p-3.5 text-white">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-slate-300">
-                <GraduationCap className="h-4 w-4" />
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[hsl(215,25%,32%)]">
+                <GraduationCap className="h-4 w-4 text-[#0f172a]" />
                 <span>Intervensi BLK Disnaker</span>
               </div>
-              <p className="mt-1 text-sm font-medium text-white">
+              <p className="mt-1 text-sm font-medium text-[#0f172a]">
                 {selected.blkRecommendation}
               </p>
             </div>

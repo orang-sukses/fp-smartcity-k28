@@ -242,12 +242,12 @@ export function AnalyticsSection() {
             </table>
           </div>
 
-          <div className="mt-6 space-y-2.5 rounded-xl border border-slate-200 bg-[hsl(201,100%,13%)] p-5 text-white">
-            <div className="flex items-center gap-2 text-xs font-medium text-white">
-              <CheckCircle2 className="h-4 w-4 text-white" />
+          <div className="mt-6 space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-5">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#0f172a]">
+              <CheckCircle2 className="h-4 w-4 text-[#0f172a]" />
               <span>Dampak Kebijakan Berbasis Bukti (Data-Driven Policy)</span>
             </div>
-            <p className="text-xs leading-[1.625] text-slate-300">
+            <p className="text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
               Data Tracer Study gelombang 3–6 bulan digunakan langsung oleh Disnaker,
               BLK, serta BKK perguruan tinggi (UNDIP, UNNES, UDINUS, Polines) untuk
               menyelaraskan kurikulum vokasi dan mengalokasikan anggaran pelatihan APBD

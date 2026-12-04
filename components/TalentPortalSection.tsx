@@ -229,19 +229,19 @@ export function TalentPortalSection({ jobs }: TalentPortalSectionProps) {
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-[hsl(201,100%,13%)] p-4 text-white">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-200">
+              <span className="text-xs font-medium text-[hsl(215,25%,32%)]">
                 Skor Kesiapan Pasar Kerja
               </span>
-              <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#0f172a]">
+              <span className="rounded-full bg-[#000000] px-2.5 py-0.5 text-[11px] font-medium text-[#ffffff]">
                 {readinessScore >= 80 ? "Sangat Siap" : "Perlu Upskilling"}
               </span>
             </div>
-            <p className="mt-1.5 font-serif text-3xl font-normal text-white">
+            <p className="mt-1.5 font-serif text-3xl font-normal text-[#0f172a]">
               {readinessScore} / 100
             </p>
-            <p className="mt-0.5 text-[11px] text-slate-300">
+            <p className="mt-0.5 text-[11px] text-[hsl(215,25%,32%)]">
               Status Tracer Study: Aktif Mencari Kerja • Kec. {kecamatan}
             </p>
           </div>

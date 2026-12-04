@@ -376,14 +376,14 @@ export function PartnerPortalSection({
       </div>
 
       {/* Long-term Vision Banner */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-[hsl(201,100%,13%)] p-6 text-white">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex items-start gap-3">
-          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-white" />
+          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#0f172a]" />
           <div>
-            <h3 className="font-serif text-xl font-normal text-white">
+            <h3 className="font-serif text-xl font-normal text-[#0f172a]">
               Visi Jangka Panjang: Semarang Raya (Kedungsepur) &amp; Predictive Workforce
             </h3>
-            <p className="mt-1 text-xs leading-[1.625] text-slate-300">
+            <p className="mt-1 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
               Integrasi Disnakertrans Jateng, AI Career Coach &amp; Mock Interview,
               mikro-kredensial blockchain, serta inkubasi kewirausahaan digital (job-creator hub).
             </p>
