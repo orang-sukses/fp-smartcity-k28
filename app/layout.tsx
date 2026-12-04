@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { Instrument_Serif, Inter, Geist_Mono } from "next/font/google";
+import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const inter = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "S-Talent AI® | Platform Smart Job Matching & Talent Analytics Kota Semarang",
+  description:
+    "Platform Smart Economy Kota Semarang berbasis AI (Cosine Similarity & NLP) dan Talent Analytics GIS 16 Kecamatan untuk mengatasi pengangguran terdidik.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="id"
+      className={`${instrumentSerif.variable} ${inter.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
+    >
+      <body className="min-h-full flex flex-col bg-slate-50 text-[#0f172a] font-sans selection:bg-slate-900 selection:text-white">
+        {children}
+      </body>
+    </html>
+  );
+}
