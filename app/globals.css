@@ -72,6 +72,16 @@
   }
 }
 
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.6s linear infinite;
+}
+
 .animate-float-slow {
   animation: float-slow 5.2s ease-in-out infinite;
 }
@@ -108,7 +118,8 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-rise,
   .animate-float-slow,
-  .animate-float-delayed {
+  .animate-float-delayed,
+  .animate-dash-flow {
     opacity: 1;
     animation: none;
     transform: none;

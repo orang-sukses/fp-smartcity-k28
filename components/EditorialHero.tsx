@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
 
 const HERO_METRICS = [
@@ -55,47 +56,144 @@ export function EditorialHero() {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FC]/75 via-[#F4F8FC]/55 to-[#F4F8FC]/92"
       />
 
-      {/* Static Scattered Transparent 3D Icons (Extra Large) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 mx-auto hidden max-w-[1280px] lg:block"
-      >
-        <div className="animate-float-slow absolute top-20 left-4 -rotate-12 opacity-95 xl:left-6">
+      {/* Connected Ecosystem Network: SVG Connector Lines + 4 Interactive 3D Icon Nodes */}
+      <div className="pointer-events-none absolute inset-0 z-10 mx-auto hidden max-w-[1280px] lg:block">
+        <svg
+          viewBox="0 0 1280 720"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="h-full w-full"
+        >
+          {/* Kurva penghubung dari Mascot (640, 210) ke 4 Ikon Pilar */}
+          <path
+            d="M 590 195 Q 380 125 195 160"
+            fill="none"
+            stroke="#0A74B8"
+            strokeWidth="2.2"
+            strokeOpacity="0.45"
+            strokeDasharray="8 6"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 690 195 Q 900 125 1085 160"
+            fill="none"
+            stroke="#0A74B8"
+            strokeWidth="2.2"
+            strokeOpacity="0.45"
+            strokeDasharray="8 6"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 590 230 Q 370 350 205 495"
+            fill="none"
+            stroke="#0A74B8"
+            strokeWidth="2.2"
+            strokeOpacity="0.45"
+            strokeDasharray="8 6"
+            className="animate-dash-flow"
+          />
+          <path
+            d="M 690 230 Q 910 350 1075 495"
+            fill="none"
+            stroke="#0A74B8"
+            strokeWidth="2.2"
+            strokeOpacity="0.45"
+            strokeDasharray="8 6"
+            className="animate-dash-flow"
+          />
+
+          {/* Garis penghubung horizontal antar ikon & ke Metrics Dock */}
+          <path
+            d="M 185 215 L 185 455"
+            fill="none"
+            stroke="#0A74B8"
+            strokeWidth="1.5"
+            strokeOpacity="0.28"
+            strokeDasharray="5 6"
+          />
+          <path
+            d="M 1095 215 L 1095 455"
+            fill="none"
+            stroke="#0A74B8"
+            strokeWidth="1.5"
+            strokeOpacity="0.28"
+            strokeDasharray="5 6"
+          />
+
+          {/* Node titik sambung */}
+          <circle cx="590" cy="195" r="4.5" fill="#0A74B8" />
+          <circle cx="690" cy="195" r="4.5" fill="#0A74B8" />
+          <circle cx="590" cy="230" r="4.5" fill="#0A74B8" />
+          <circle cx="690" cy="230" r="4.5" fill="#0A74B8" />
+          <circle cx="195" cy="160" r="4.5" fill="#0A74B8" />
+          <circle cx="1085" cy="160" r="4.5" fill="#0A74B8" />
+          <circle cx="205" cy="495" r="4.5" fill="#0A74B8" />
+          <circle cx="1075" cy="495" r="4.5" fill="#0A74B8" />
+        </svg>
+
+        <Link
+          href="/talenta"
+          className="animate-float-slow pointer-events-auto group absolute top-20 left-6 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:left-8"
+        >
           <Image
             src="/images/icon-ai-matching.png"
-            alt=""
-            width={176}
-            height={176}
-            className="h-36 w-36 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.22)] xl:h-44 xl:w-44"
+            alt="AI Job Matching"
+            width={148}
+            height={148}
+            className="h-32 w-32 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.24)] xl:h-36 xl:w-36"
           />
-        </div>
-        <div className="animate-float-delayed absolute top-24 right-4 rotate-12 opacity-95 xl:right-6">
+          <span className="rounded-full border border-[#DCE8F3] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-xs group-hover:border-[#0A74B8] group-hover:text-[#0A74B8]">
+            AI Job Matching
+          </span>
+        </Link>
+
+        <Link
+          href="/gis"
+          className="animate-float-delayed pointer-events-auto group absolute top-20 right-6 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:right-8"
+        >
           <Image
             src="/images/icon-gis-map.png"
-            alt=""
-            width={176}
-            height={176}
-            className="h-36 w-36 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.22)] xl:h-44 xl:w-44"
+            alt="Peta GIS 16 Kecamatan"
+            width={148}
+            height={148}
+            className="h-32 w-32 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.24)] xl:h-36 xl:w-36"
           />
-        </div>
-        <div className="animate-float-delayed absolute bottom-28 left-8 rotate-6 opacity-90 xl:left-12">
+          <span className="rounded-full border border-[#DCE8F3] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-xs group-hover:border-[#0A74B8] group-hover:text-[#0A74B8]">
+            GIS 16 Kecamatan
+          </span>
+        </Link>
+
+        <Link
+          href="/mitra"
+          className="animate-float-delayed pointer-events-auto group absolute bottom-32 left-8 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:left-12"
+        >
           <Image
             src="/images/icon-mitra-blk.png"
-            alt=""
-            width={168}
-            height={168}
-            className="h-34 w-34 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.2)] xl:h-42 xl:w-42"
+            alt="Portal Mitra & BLK"
+            width={140}
+            height={140}
+            className="h-28 w-28 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.22)] xl:h-34 xl:w-34"
           />
-        </div>
-        <div className="animate-float-slow absolute right-8 bottom-32 -rotate-6 opacity-90 xl:right-12">
+          <span className="rounded-full border border-[#DCE8F3] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-xs group-hover:border-[#0A74B8] group-hover:text-[#0A74B8]">
+            Mitra &amp; BLK Disnaker
+          </span>
+        </Link>
+
+        <Link
+          href="/arsitektur"
+          className="animate-float-slow pointer-events-auto group absolute right-8 bottom-32 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:right-12"
+        >
           <Image
             src="/images/icon-cloud-security.png"
-            alt=""
-            width={168}
-            height={168}
-            className="h-34 w-34 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.22)] xl:h-42 xl:w-42"
+            alt="Cloud & Keamanan UU PDP"
+            width={140}
+            height={140}
+            className="h-28 w-28 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.24)] xl:h-34 xl:w-34"
           />
-        </div>
+          <span className="rounded-full border border-[#DCE8F3] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-xs group-hover:border-[#0A74B8] group-hover:text-[#0A74B8]">
+            Cloud &amp; UU PDP
+          </span>
+        </Link>
       </div>
 
       {/* Centered Hero Content */}
