@@ -1,8 +1,8 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BadgeCheck } from "lucide-react";
 
 const HERO_METRICS = [
   {
@@ -32,17 +32,46 @@ const HERO_METRICS = [
 ];
 
 export function EditorialHero() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Pause hero video automatically when scrolled out of view so scrolling stays silky-smooth
+  useEffect(() => {
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          void video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#D5ECFE] pt-24 pb-10 sm:pt-28 sm:pb-12">
+    <section
+      ref={sectionRef}
+      style={{ contain: "layout paint" }}
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#D5ECFE] pt-24 pb-10 sm:pt-28 sm:pb-12"
+    >
       {/* Cinematic Drone FPV Video Background (Tugu Muda Semarang) */}
       <video
+        ref={videoRef}
         autoPlay
         loop
         muted
         playsInline
         preload="metadata"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="pointer-events-none absolute inset-0 h-full w-full transform-gpu object-cover will-change-transform"
       >
         <source
           src="/Footage%20Ikon%20Kota%20Semarang%20Tugumuda%20versi%20Cinematic%20Drone%20FPV.mp4"
@@ -57,16 +86,16 @@ export function EditorialHero() {
       />
 
       {/* Connected Ecosystem Network: SVG Connector Lines + 4 Interactive 3D Icon Nodes */}
-      <div className="pointer-events-none absolute inset-0 z-10 mx-auto hidden max-w-[1280px] lg:block">
+      <div className="pointer-events-none absolute inset-0 z-20 mx-auto hidden max-w-[1280px] lg:block">
         <svg
           viewBox="0 0 1280 720"
           preserveAspectRatio="none"
           aria-hidden="true"
           className="h-full w-full"
         >
-          {/* Kurva penghubung dari Mascot (640, 210) ke 4 Ikon Pilar */}
+          {/* Kurva penghubung dari Mascot (640, 200) ke 4 Ikon Pilar */}
           <path
-            d="M 590 195 Q 380 125 195 160"
+            d="M 590 190 Q 380 125 195 160"
             fill="none"
             stroke="#0A74B8"
             strokeWidth="2.2"
@@ -75,7 +104,7 @@ export function EditorialHero() {
             className="animate-dash-flow"
           />
           <path
-            d="M 690 195 Q 900 125 1085 160"
+            d="M 690 190 Q 900 125 1085 160"
             fill="none"
             stroke="#0A74B8"
             strokeWidth="2.2"
@@ -84,7 +113,7 @@ export function EditorialHero() {
             className="animate-dash-flow"
           />
           <path
-            d="M 590 230 Q 370 350 205 495"
+            d="M 590 225 Q 370 315 205 425"
             fill="none"
             stroke="#0A74B8"
             strokeWidth="2.2"
@@ -93,7 +122,7 @@ export function EditorialHero() {
             className="animate-dash-flow"
           />
           <path
-            d="M 690 230 Q 910 350 1075 495"
+            d="M 690 225 Q 910 315 1075 425"
             fill="none"
             stroke="#0A74B8"
             strokeWidth="2.2"
@@ -102,9 +131,9 @@ export function EditorialHero() {
             className="animate-dash-flow"
           />
 
-          {/* Garis penghubung horizontal antar ikon & ke Metrics Dock */}
+          {/* Garis penghubung vertikal antar ikon */}
           <path
-            d="M 185 215 L 185 455"
+            d="M 185 215 L 185 385"
             fill="none"
             stroke="#0A74B8"
             strokeWidth="1.5"
@@ -112,7 +141,7 @@ export function EditorialHero() {
             strokeDasharray="5 6"
           />
           <path
-            d="M 1095 215 L 1095 455"
+            d="M 1095 215 L 1095 385"
             fill="none"
             stroke="#0A74B8"
             strokeWidth="1.5"
@@ -121,14 +150,14 @@ export function EditorialHero() {
           />
 
           {/* Node titik sambung */}
-          <circle cx="590" cy="195" r="4.5" fill="#0A74B8" />
-          <circle cx="690" cy="195" r="4.5" fill="#0A74B8" />
-          <circle cx="590" cy="230" r="4.5" fill="#0A74B8" />
-          <circle cx="690" cy="230" r="4.5" fill="#0A74B8" />
+          <circle cx="590" cy="190" r="4.5" fill="#0A74B8" />
+          <circle cx="690" cy="190" r="4.5" fill="#0A74B8" />
+          <circle cx="590" cy="225" r="4.5" fill="#0A74B8" />
+          <circle cx="690" cy="225" r="4.5" fill="#0A74B8" />
           <circle cx="195" cy="160" r="4.5" fill="#0A74B8" />
           <circle cx="1085" cy="160" r="4.5" fill="#0A74B8" />
-          <circle cx="205" cy="495" r="4.5" fill="#0A74B8" />
-          <circle cx="1075" cy="495" r="4.5" fill="#0A74B8" />
+          <circle cx="205" cy="425" r="4.5" fill="#0A74B8" />
+          <circle cx="1075" cy="425" r="4.5" fill="#0A74B8" />
         </svg>
 
         <Link
@@ -165,14 +194,14 @@ export function EditorialHero() {
 
         <Link
           href="/mitra"
-          className="animate-float-delayed pointer-events-auto group absolute bottom-32 left-8 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:left-12"
+          className="animate-float-delayed pointer-events-auto group absolute bottom-44 left-8 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:bottom-48 xl:left-12"
         >
           <Image
             src="/images/icon-mitra-blk.png"
             alt="Portal Mitra & BLK"
             width={140}
             height={140}
-            className="h-28 w-28 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.22)] xl:h-34 xl:w-34"
+            className="h-28 w-28 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.22)] xl:h-32 xl:w-32"
           />
           <span className="rounded-full border border-[#DCE8F3] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-xs group-hover:border-[#0A74B8] group-hover:text-[#0A74B8]">
             Mitra &amp; BLK Disnaker
@@ -181,14 +210,14 @@ export function EditorialHero() {
 
         <Link
           href="/arsitektur"
-          className="animate-float-slow pointer-events-auto group absolute right-8 bottom-32 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:right-12"
+          className="animate-float-slow pointer-events-auto group absolute right-8 bottom-44 flex flex-col items-center gap-1.5 transition-transform hover:scale-105 xl:bottom-48 xl:right-12"
         >
           <Image
             src="/images/icon-cloud-security.png"
             alt="Cloud & Keamanan UU PDP"
             width={140}
             height={140}
-            className="h-28 w-28 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.24)] xl:h-34 xl:w-34"
+            className="h-28 w-28 object-contain drop-shadow-[0_16px_28px_rgba(10,116,184,0.24)] xl:h-32 xl:w-32"
           />
           <span className="rounded-full border border-[#DCE8F3] bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0F172A] shadow-xs group-hover:border-[#0A74B8] group-hover:text-[#0A74B8]">
             Cloud &amp; UU PDP
@@ -206,17 +235,8 @@ export function EditorialHero() {
             height={240}
             priority
             fetchPriority="high"
-            className="animate-float-slow h-full w-full object-contain drop-shadow-[0_20px_32px_rgba(10,116,184,0.26)]"
+            className="animate-mascot-live relative z-10 h-full w-full object-contain drop-shadow-[0_20px_32px_rgba(10,116,184,0.28)]"
           />
-          <span
-            title="Terverifikasi Pemkot Semarang"
-            className="absolute right-3 bottom-3 flex h-9 w-9 items-center justify-center rounded-full bg-white shadow-sm"
-          >
-            <BadgeCheck
-              className="h-8 w-8 fill-[#0A74B8] text-white"
-              aria-hidden="true"
-            />
-          </span>
         </div>
 
         <h1 className="animate-fade-rise animate-delay-150 max-w-4xl text-[38px] font-bold leading-[1.08] tracking-[-0.03em] text-[#0F172A] sm:text-[54px] md:text-[64px]">

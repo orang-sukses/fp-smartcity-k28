@@ -72,6 +72,20 @@
   }
 }
 
+@keyframes mascot-animated {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg) scale(1.04);
+  }
+}
+
+.animate-mascot-live {
+  animation: mascot-animated 4.2s ease-in-out infinite;
+}
+
 @keyframes dash-flow {
   to {
     stroke-dashoffset: -28;
@@ -119,6 +133,7 @@
   .animate-fade-rise,
   .animate-float-slow,
   .animate-float-delayed,
+  .animate-mascot-live,
   .animate-dash-flow {
     opacity: 1;
     animation: none;
