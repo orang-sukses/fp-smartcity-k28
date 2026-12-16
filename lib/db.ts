@@ -25,7 +25,13 @@ function getPool(): Pool {
   return globalForPg.pgPool;
 }
 
-export const pool = getPool();
+export const pool = new Proxy({} as Pool, {
+  get(_target, prop) {
+    const instance = getPool();
+    const value = Reflect.get(instance, prop, instance);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
 
 async function initSchemaAndSeed() {
   await pool.query(`
