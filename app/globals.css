@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
+  --background: #f4f8fc;
   --foreground: #0f172a;
+  --gsm-blue: #0a74b8;
+  --gsm-blue-hover: #085f99;
+  --gsm-sky: #e6f3fc;
+  --gsm-border: #dce8f3;
+  --gsm-coral: #ef4444;
 }
 
 @theme inline {
@@ -13,10 +18,33 @@
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* R-39: Base interactive affordances */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
 @keyframes fade-rise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -24,24 +52,37 @@
   }
 }
 
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.95);
-    opacity: 0.7;
-  }
-  70% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
+@keyframes float-slow {
+  0%,
   100% {
-    transform: scale(1.25);
-    opacity: 0;
+    transform: translateY(0px);
   }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5.2s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6.4s ease-in-out 0.8s infinite;
 }
 
 .animate-fade-rise {
   opacity: 0;
-  animation: fade-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fade-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-delay-0 {
@@ -49,30 +90,43 @@
 }
 
 .animate-delay-150 {
-  animation-delay: 0.15s;
+  animation-delay: 0.12s;
 }
 
 .animate-delay-200 {
-  animation-delay: 0.2s;
+  animation-delay: 0.18s;
 }
 
 .animate-delay-300 {
-  animation-delay: 0.3s;
+  animation-delay: 0.24s;
 }
 
 .animate-delay-400 {
-  animation-delay: 0.4s;
+  animation-delay: 0.3s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-rise {
+  .animate-fade-rise,
+  .animate-float-slow,
+  .animate-float-delayed {
     opacity: 1;
     animation: none;
     transform: none;
   }
 }
 
-/* Subtle custom scrollbar for internal panels */
+/* Soft Sky-Blue Atmospheric Wash matching reference GSM (R-01: hierarchy header wash) */
+.bg-sky-wash {
+  background: linear-gradient(180deg, #dff0fe 0%, #f4f8fc 240px, #f4f8fc 100%);
+}
+
+/* R-12: Flat hairline card by default; shadow reserved for elevated modals/dock */
+.surface-card {
+  background-color: #ffffff;
+  border: 1px solid #dce8f3;
+}
+
+/* Subtle custom scrollbar */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -94,4 +148,5 @@
 body {
   background: var(--background);
   color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }

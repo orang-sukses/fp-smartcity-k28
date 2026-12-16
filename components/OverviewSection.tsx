@@ -1,311 +1,295 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import {
-  MACRO_STATS,
-  SMART_CITY_PILLARS,
-  TPT_TREND,
-} from "@/lib/stalent-data";
-import {
-  ArrowRight,
-  Building2,
-  Layers,
-  Map,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
+import { SMART_CITY_PILLARS, TPT_TREND } from "@/lib/stalent-data";
+import { BadgeCheck, Plus } from "lucide-react";
+
+const STORY_PARTNERS = [
+  { id: "all", name: "Semua", logoSrc: "/images/logo-stalent-sq.png", verified: false },
+  { id: "kiw", name: "PT KIW", logoSrc: "/images/partners/kiw.jpg", verified: true },
+  { id: "blk", name: "BLK Disnaker", logoSrc: "/images/partners/semarang.png", verified: true },
+  { id: "bankjateng", name: "Bank Jateng", logoSrc: "/images/partners/bankjateng.png", verified: true },
+  { id: "undip", name: "BKK UNDIP", logoSrc: "/images/partners/undip.png", verified: true },
+  { id: "diskominfo", name: "Diskominfo", logoSrc: "/images/partners/semarang.png", verified: true },
+  { id: "kadin", name: "KADIN UMKM", logoSrc: "/images/partners/kadin.png", verified: true },
+];
 
 const PLATFORM_MODULES = [
   {
     href: "/talenta",
     code: "01",
     title: "Portal Talenta & AI Matching",
-    desc: "Uji Cosine Similarity real-time, pilih preset NLP CV, lamar instan 1-klik, dan tutup skill gap lewat BLK Disnaker.",
-    cta: "Buka Portal Talenta",
-    icon: Sparkles,
-    accent: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+    desc: "Cosine Similarity real-time, preset NLP CV, lamar instan 1-klik, dan rekomendasi BLK Disnaker.",
+    cta: "Buka Portal",
+    iconSrc: "/images/icon-ai-matching.png",
+    iconAlt: "Ikon AI Job Matching dan NLP CV",
   },
   {
     href: "/gis",
     code: "02",
-    title: "Dashboard Analytics & GIS 16 Kec.",
-    desc: "Inspeksi sebaran pencari kerja, lowongan terverifikasi, skill gap industri, dan laporan Tracer Study 3–6 bulan.",
-    cta: "Eksplorasi Peta GIS",
-    icon: Map,
-    accent: "bg-slate-100 text-[#0f172a] ring-slate-200",
+    title: "Analytics & GIS 16 Kecamatan",
+    desc: "Sebaran pencari kerja, lowongan terverifikasi, skill gap industri, dan Tracer Study 3-6 bulan.",
+    cta: "Buka Peta GIS",
+    iconSrc: "/images/icon-gis-map.png",
+    iconAlt: "Ikon Peta GIS 16 Kecamatan",
   },
   {
-    href: "/mitra",
+    href: "/feed",
     code: "03",
-    title: "Portal Mitra Industri & BKK",
-    desc: "Unggah lowongan kerja terverifikasi SKKNI, sertifikasi Smart Partner Pemkot, dan roadmap implementasi 12 bulan.",
-    cta: "Masuk Portal Mitra",
-    icon: Building2,
-    accent: "bg-amber-50 text-amber-800 ring-amber-200",
+    title: "Feed Industri & Sesi Live BLK",
+    desc: "Pembaruan lowongan SKKNI, jadwal webinar BLK Disnaker, dan update mitra terverifikasi.",
+    cta: "Buka Feed",
+    iconSrc: "/images/icon-mitra-blk.png",
+    iconAlt: "Ikon Feed Industri dan Sesi Live BLK",
   },
   {
     href: "/arsitektur",
     code: "04",
     title: "Arsitektur Cloud & Metodologi",
-    desc: "Tinjau arsitektur 4 lapis Managed Public Cloud Jakarta, alur kerja AI End-to-End, serta matriks APKL–USG–AHP.",
-    cta: "Lihat Arsitektur",
-    icon: Layers,
-    accent: "bg-slate-100 text-[#0f172a] ring-slate-200",
+    desc: "Arsitektur 4 lapis Managed Public Cloud Jakarta, alur kerja AI, serta matriks APKL, USG, dan AHP.",
+    cta: "Lihat Cloud",
+    iconSrc: "/images/icon-cloud-security.png",
+    iconAlt: "Ikon Arsitektur Cloud dan Keamanan UU PDP",
   },
 ];
 
 export function OverviewSection() {
   return (
-    <div id="ringkasan-platform" className="scroll-mt-24 space-y-16">
-      {/* Platform Module Gateway Cards */}
-      <section>
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">
-              Ekosistem Terintegrasi • 4 Modul Utama
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#0f172a] sm:text-4xl">
-              Jelajahi Halaman Platform S-Talent AI
-            </h2>
-          </div>
-          <p className="max-w-md text-xs leading-relaxed text-slate-600">
-            Setiap modul dirancang khusus untuk peran berbeda: pencari kerja terdidik,
-            eksekutif Disnaker &amp; Pemkot, mitra industri/BKK, hingga tim teknis cloud.
-          </p>
-        </div>
-
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {PLATFORM_MODULES.map((mod) => {
-            const Icon = mod.icon;
-            return (
+    <div id="ringkasan-platform" className="w-full">
+      {/* FULL VIEW 2: Mitra Terverifikasi (link ke /feed) & Akses Cepat Modul */}
+      <section className="flex min-h-[100svh] w-full flex-col justify-center border-t border-[#DCE8F3] bg-white py-20">
+        <div className="mx-auto w-full max-w-[1280px] space-y-10 px-6 sm:px-8">
+          <div className="rounded-2xl border border-[#DCE8F3] bg-[#F8FBFF] p-5 sm:p-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-bold text-[#0F172A]">
+                Mitra &amp; Lembaga Terverifikasi Semarang
+              </h2>
               <Link
-                key={mod.href}
-                href={mod.href}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+                href="/feed"
+                className="text-xs font-semibold text-[#0A74B8] hover:underline"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl ring-1 ${mod.accent}`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="font-mono text-xs font-semibold text-slate-400">
-                      {mod.code}
-                    </span>
-                  </div>
-                  <h3 className="mt-5 font-serif text-2xl font-normal leading-snug text-[#0f172a]">
-                    {mod.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-[1.65] text-slate-600">
-                    {mod.desc}
-                  </p>
-                </div>
-
-                <div className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f172a] transition-colors group-hover:text-emerald-700">
-                  <span>{mod.cta}</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
+                Buka Feed Lowongan &amp; Sesi Live →
               </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Editorial Intro + Clean 4-Metric Strip */}
-      <section className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.03)] sm:p-9">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase">
-              Latar Belakang • Pilar Smart Economy Kota Semarang
-            </p>
-            <h2 className="mt-3 font-serif text-4xl font-normal leading-[0.98] tracking-[-1.2px] text-[#0f172a] sm:text-5xl">
-              Menjembatani Paradoks SDM Semarang dengan{" "}
-              <em className="italic">Presisi AI</em>
-            </h2>
-            <p className="mt-4 max-w-2xl text-[16px] font-normal leading-[1.65] text-slate-600">
-              Kota Semarang mencatat IPM{" "}
-              <span className="font-semibold text-[#0f172a]">85,80</span> (Sangat
-              Tinggi), namun Tingkat Pengangguran Terbuka masih berada di angka{" "}
-              <span className="font-semibold text-[#0f172a]">5,65%</span>{" "}
-              (±56.228–62.278 jiwa) akibat ketidaksesuaian kompetensi. S-Talent AI
-              menyatukan pencocokan kerja Cosine Similarity, pelatihan BLK, dan
-              peta spasial 16 kecamatan.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
-            <Link
-              href="/talenta"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-[14px] font-medium text-white shadow-xs transition-all duration-200 hover:bg-slate-800 active:scale-[0.98]"
-            >
-              <span>Simulasi AI Job Matching</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/arsitektur"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-[14px] font-medium text-[#0f172a] transition-all duration-200 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98]"
-            >
-              <span>Pelajari Arsitektur</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* 4 Editorial Metrics */}
-        <div className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 lg:grid-cols-4">
-          <div>
-            <p className="text-xs font-medium text-slate-500">
-              IPM Kota Semarang (2025)
-            </p>
-            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
-              {MACRO_STATS.ipmSemarang.toFixed(2).replace(".", ",")}
-            </p>
-            <p className="mt-1 text-xs font-medium text-emerald-700">
-              +11,03 poin di atas Jateng (74,77)
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-slate-500">
-              Tingkat Pengangguran Terbuka
-            </p>
-            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
-              {MACRO_STATS.tptPercent.toFixed(2).replace(".", ",")}%
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              56.228 – 62.278 jiwa angkatan kerja
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-slate-500">
-              Kapasitas &amp; Beban Puncak
-            </p>
-            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
-              100.000
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              Respon &lt; 2 detik @ 1.000 concurrent
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-medium text-slate-500">
-              Ketersediaan &amp; Keamanan
-            </p>
-            <p className="mt-2 font-serif text-4xl font-normal tracking-tight text-[#0f172a]">
-              99,5%
-            </p>
-            <p className="mt-1 text-xs text-slate-600">
-              AES-256 • UU PDP No. 27/2022
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Macro Paradox: TPT Trend + Smart City Pillars */}
-      <section className="grid gap-8 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.03)] lg:col-span-5">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
-                Tren Historis TPT (2020–2025)
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Pertumbuhan ekonomi 6,49% belum menyerap lulusan secara linear
-              </p>
             </div>
-            <TrendingUp className="h-5 w-5 text-[#0f172a]" />
-          </div>
-
-          <div className="mt-6 space-y-3.5">
-            {TPT_TREND.map((row) => (
-              <div key={row.year} className="space-y-1">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-semibold text-[#0f172a]">
-                    {row.year}{" "}
-                    <span className="font-sans font-normal text-slate-500">
-                      — {row.note}
-                    </span>
-                  </span>
-                  <span className="font-mono font-semibold text-[#0f172a]">
-                    {row.tpt.toFixed(2).replace(".", ",")}%
-                  </span>
-                </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full ${
-                      row.year === "2025"
-                        ? "bg-emerald-600"
-                        : row.year === "2021"
-                        ? "bg-amber-500"
-                        : "bg-slate-300"
-                    }`}
-                    style={{ width: `${Math.min(100, (row.tpt / 10) * 100)}%` }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 grid grid-cols-3 gap-2 border-t border-slate-200 pt-4 text-center">
-            <div>
-              <p className="text-[11px] text-slate-500">UHH</p>
-              <p className="font-mono text-sm font-semibold text-[#0f172a]">
-                78,72 th
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] text-slate-500">RLS</p>
-              <p className="font-mono text-sm font-semibold text-[#0f172a]">
-                11,11 th
-              </p>
-            </div>
-            <div>
-              <p className="text-[11px] text-slate-500">HLS</p>
-              <p className="font-mono text-sm font-semibold text-[#0f172a]">
-                15,58 th
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.03)] lg:col-span-7">
-          <div className="flex items-center justify-between gap-4">
-            <div>
-              <h3 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
-                Sinergi Pilar Kota Cerdas Indonesia
-              </h3>
-              <p className="mt-1 text-xs text-slate-500">
-                Berakar pada Smart Economy dengan dukungan Smart Governance, Smart Society, dan Smart Branding
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-5 grid gap-4 sm:grid-cols-2">
-            {SMART_CITY_PILLARS.map((item) => (
-              <div
-                key={item.pilar}
-                className={`rounded-xl border p-4 transition-colors ${
-                  item.status === "Pilar Utama"
-                    ? "border-emerald-200 bg-emerald-50/40"
-                    : "border-slate-200 bg-slate-50/50"
-                }`}
+            <div className="flex items-center gap-4 overflow-x-auto pb-1">
+              <Link
+                href="/talenta"
+                className="group flex shrink-0 flex-col items-center gap-1.5 rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8]"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-serif text-xl font-normal text-[#0f172a]">
-                    {item.pilar}
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
-                      item.status === "Pilar Utama"
-                        ? "bg-[#0f172a] text-white"
-                        : "bg-white text-slate-600 ring-1 ring-slate-200"
-                    }`}
-                  >
-                    {item.status}
-                  </span>
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-dashed border-[#0A74B8] bg-[#E6F3FC] text-[#0A74B8] transition-colors group-hover:bg-[#0A74B8] group-hover:text-white">
+                  <Plus className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <p className="mt-2 text-xs leading-[1.65] text-slate-600">
-                  {item.role}
+                <span className="text-xs font-semibold text-[#0F172A]">
+                  Profil AI
+                </span>
+              </Link>
+
+              {STORY_PARTNERS.map((partner) => (
+                <Link
+                  key={partner.id}
+                  href={
+                    partner.id === "all"
+                      ? "/feed"
+                      : `/feed?partner=${partner.id}`
+                  }
+                  className="group flex shrink-0 flex-col items-center gap-1.5 rounded-xl p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8]"
+                >
+                  <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white p-1 ring-2 ring-[#CBE4F7] transition-all group-hover:ring-[#0A74B8]">
+                    <Image
+                      src={partner.logoSrc}
+                      alt={`Logo ${partner.name}`}
+                      width={48}
+                      height={48}
+                      className="h-full w-full rounded-full object-contain"
+                    />
+                    {partner.verified && (
+                      <BadgeCheck
+                        className="absolute -right-0.5 -bottom-0.5 h-4.5 w-4.5 fill-[#0A74B8] text-white"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+                  <span className="max-w-[72px] truncate text-xs font-medium text-slate-700 group-hover:text-[#0A74B8]">
+                    {partner.name}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
+                  Akses Cepat 4 Modul Platform
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600">
+                  Pilih halaman sesuai peran Anda di ekosistem Smart Economy Kota Semarang.
                 </p>
               </div>
-            ))}
+              <Link
+                href="/mitra"
+                className="text-xs font-semibold text-[#0A74B8] hover:underline"
+              >
+                Portal Mitra &amp; BKK →
+              </Link>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {PLATFORM_MODULES.map((mod) => (
+                <Link
+                  key={mod.href}
+                  href={mod.href}
+                  className="surface-card group flex min-h-[260px] flex-col justify-between rounded-2xl p-6 transition-colors hover:border-[#0A74B8]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <Image
+                        src={mod.iconSrc}
+                        alt={mod.iconAlt}
+                        width={80}
+                        height={80}
+                        className="animate-float-slow h-20 w-20 object-contain transition-transform duration-300 group-hover:scale-110"
+                      />
+                      <span className="font-mono text-xs font-semibold text-slate-400">
+                        {mod.code}
+                      </span>
+                    </div>
+                    <h3 className="mt-4 text-base font-bold text-[#0F172A] group-hover:text-[#0A74B8]">
+                      {mod.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-[1.6] text-slate-600">
+                      {mod.desc}
+                    </p>
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-[#0A74B8]">
+                    {mod.cta}
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FULL VIEW 3: Executive Impact & TPT Trend */}
+      <section className="flex min-h-[100svh] w-full flex-col justify-center border-t border-[#DCE8F3] bg-[#F4F8FC] py-20">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-8">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="surface-card rounded-2xl p-6 sm:p-7 lg:col-span-7">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                    Tren Historis TPT (2020-2025)
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Pertumbuhan ekonomi 6,49% belum menyerap lulusan secara linear
+                  </p>
+                </div>
+                <Image
+                  src="/images/icon-gis-map.png"
+                  alt="Ikon Tren TPT Semarang"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 shrink-0 object-contain"
+                />
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {TPT_TREND.map((row) => (
+                  <div key={row.year} className="space-y-1.5">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-mono font-semibold text-[#0F172A]">
+                        {row.year}{" "}
+                        <span className="font-sans font-normal text-slate-500">
+                          ({row.note})
+                        </span>
+                      </span>
+                      <span className="font-mono font-bold tabular-nums text-[#0F172A]">
+                        {row.tpt.toFixed(2).replace(".", ",")}%
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EEF3F8]">
+                      <div
+                        className={`h-full rounded-full ${
+                          row.year === "2025" ? "bg-[#EF4444]" : "bg-[#0A74B8]"
+                        }`}
+                        style={{ width: `${(row.tpt / 10) * 100}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-6 grid grid-cols-3 gap-3 border-t border-[#EEF3F8] pt-5">
+                <div>
+                  <p className="text-[11px] font-medium text-slate-500">
+                    Target TPT 2026
+                  </p>
+                  <p className="mt-0.5 text-xl font-bold tabular-nums text-[#0A74B8]">
+                    4,80%
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] font-medium text-slate-500">
+                    Waktu Rekrutmen
+                  </p>
+                  <p className="mt-0.5 text-xl font-bold tabular-nums text-[#0F172A]">
+                    -30%
+                  </p>
+                </div>
+                <div>
+                  <p className="text-[11px] font-medium text-slate-500">
+                    Serapan Terdidik
+                  </p>
+                  <p className="mt-0.5 text-xl font-bold tabular-nums text-[#0F172A]">
+                    +18%
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="surface-card rounded-2xl p-6 sm:p-7 lg:col-span-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-xl font-bold tracking-tight text-[#0F172A]">
+                    Pilar Smart City
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Kontribusi S-Talent AI pada RPJMD Kota Semarang
+                  </p>
+                </div>
+                <span className="rounded-md bg-[#E6F3FC] px-2.5 py-1 text-xs font-bold text-[#0A74B8]">
+                  Smart Economy
+                </span>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {SMART_CITY_PILLARS.map((pillar) => (
+                  <div
+                    key={pillar.pilar}
+                    className={`rounded-xl border p-4 ${
+                      pillar.active
+                        ? "border-[#BAE0FD] bg-[#F0F8FF]"
+                        : "border-[#EEF3F8] bg-[#F8FBFF]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-[#0F172A]">
+                        {pillar.pilar}
+                      </span>
+                      <span className="rounded-md bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-[#0A74B8]">
+                        {pillar.relevance}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-[1.6] text-slate-600">
+                      {pillar.role}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

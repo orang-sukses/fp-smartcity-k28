@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -12,13 +13,16 @@ import {
   Award,
   CheckCircle2,
   ChevronRight,
-  Database,
-  Layers,
-  Lock,
-  Network,
   ShieldCheck,
   Users,
 } from "lucide-react";
+
+const LAYER_PNG_ICONS = [
+  "/images/icon-cloud-security.png",
+  "/images/icon-ai-matching.png",
+  "/images/icon-gis-map.png",
+  "/images/icon-mitra-blk.png",
+];
 
 export function ArchitectureSection() {
   const [activeLayerIdx, setActiveLayerIdx] = useState(0);
@@ -39,16 +43,12 @@ export function ArchitectureSection() {
       </nav>
 
       <div className="space-y-10">
-        {/* Header */}
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] sm:p-7">
+        {/* Header (R-09: no redundant eyebrow pill above H1) */}
+        <header className="border-b border-[#DCE8F3] pb-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f172a] px-3 py-1 text-xs font-medium text-white">
-                <Layers className="h-3.5 w-3.5 text-emerald-400" />
-                <span>Spesifikasi Teknis &amp; Evaluasi Keputusan</span>
-              </div>
-              <h1 className="mt-3 font-serif text-3xl font-normal tracking-tight text-[#0f172a] sm:text-4xl">
-                Arsitektur Cloud 4 Lapis, Alur AI &amp; Matriks APKL–USG–AHP
+              <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+                Arsitektur Cloud 4 Lapis, Alur AI &amp; Matriks APKL-USG-AHP
               </h1>
               <p className="mt-1.5 text-sm leading-[1.65] text-slate-600">
                 Rancangan infrastruktur Managed Public Cloud (Region Jakarta)
@@ -56,17 +56,28 @@ export function ArchitectureSection() {
                 target kapasitas 100.000 akun terverifikasi.
               </p>
             </div>
-            <div className="flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50/70 px-4 py-2 text-xs font-medium text-emerald-900">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              <span>Kubernetes Auto-Scaling • Redis • AES-256</span>
+            <div className="flex items-center gap-3.5">
+              <div className="animate-float-slow hidden h-36 w-36 sm:block lg:h-44 lg:w-44">
+                <Image
+                  src="/images/icon-cloud-security.png"
+                  alt="Ikon Arsitektur Cloud & Keamanan"
+                  width={176}
+                  height={176}
+                  className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(10,116,184,0.18)]"
+                />
+              </div>
+              <div className="flex items-center gap-2 rounded-xl border border-[#DCE8F3] bg-white px-4 py-2.5 text-xs font-semibold text-[#0A74B8]">
+                <ShieldCheck className="h-4 w-4 text-[#0A74B8]" aria-hidden="true" />
+                <span>Kubernetes Auto-Scaling • Redis • AES-256</span>
+              </div>
             </div>
           </div>
-        </div>
+        </header>
 
         {/* Interactive 4-Layer Architecture */}
-        <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] sm:p-7">
+        <section className="surface-card rounded-3xl p-6 sm:p-7">
           <div className="mb-6">
-            <h2 className="font-serif text-3xl font-normal tracking-tight text-[#0f172a]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0F172A] sm:text-3xl">
               Arsitektur Sistem Empat Lapis
             </h2>
             <p className="mt-1 text-xs text-slate-500">
@@ -77,23 +88,29 @@ export function ArchitectureSection() {
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="flex flex-col gap-2.5 lg:col-span-5">
               {ARCHITECTURE_LAYERS.map((layer, idx) => {
-                const icons = [Layers, Database, Network, Lock];
-                const Icon = icons[idx] ?? Layers;
+                const layerPng =
+                  LAYER_PNG_ICONS[idx % LAYER_PNG_ICONS.length];
                 const isSelected = activeLayerIdx === idx;
                 return (
                   <button
                     key={layer.layer}
                     type="button"
                     onClick={() => setActiveLayerIdx(idx)}
-                    className={`flex items-center gap-3 rounded-xl border p-4 text-left transition-all duration-200 ${
+                    className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition-all duration-200 ${
                       isSelected
-                        ? "border-[#0f172a] bg-[#0f172a] text-white shadow-sm"
-                        : "border-slate-200 bg-slate-50 text-[#0f172a] hover:border-slate-300 hover:bg-slate-100"
+                        ? "border-[#0A74B8] bg-[#0A74B8] text-white shadow-sm"
+                        : "border-[#E2ECF5] bg-[#F8FBFF] text-[#0F172A] hover:border-[#BAE0FD] hover:bg-[#E6F3FC]/60"
                     }`}
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0f172a]">
-                      <Icon className="h-4 w-4" />
-                    </div>
+                    <Image
+                      src={layerPng}
+                      alt={layer.layer}
+                      width={48}
+                      height={48}
+                      className={`h-12 w-12 shrink-0 object-contain transition-transform duration-300 ${
+                        isSelected ? "animate-float-delayed scale-110" : ""
+                      }`}
+                    />
                     <div>
                       <p className="text-sm font-medium">{layer.layer}</p>
                       <p
@@ -110,7 +127,7 @@ export function ArchitectureSection() {
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 lg:col-span-7">
-              <h3 className="font-serif text-2xl font-normal text-[#0f172a]">
+              <h3 className="text-2xl font-bold tracking-tight text-[#0F172A]">
                 {ARCHITECTURE_LAYERS[activeLayerIdx].layer}
               </h3>
               <p className="text-xs text-slate-500">
@@ -142,7 +159,7 @@ export function ArchitectureSection() {
         <section className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] sm:p-7">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <h2 className="font-serif text-3xl font-normal tracking-tight text-[#0f172a]">
+              <h2 className="text-3xl font-bold tracking-tight text-[#0F172A]">
                 Alur Kerja End-to-End S-Talent AI
               </h2>
               <p className="mt-1 text-xs text-slate-500">
@@ -192,7 +209,7 @@ export function ArchitectureSection() {
                     <ArrowRight className="hidden h-3.5 w-3.5 text-slate-400 md:block" />
                   )}
                 </div>
-                <h3 className="mt-3 font-serif text-lg font-normal text-[#0f172a]">
+                <h3 className="mt-3 text-lg font-bold tracking-tight text-[#0F172A]">
                   {node.title}
                 </h3>
                 <p className="mt-1 text-xs leading-[1.625] text-slate-600">
@@ -208,7 +225,7 @@ export function ArchitectureSection() {
           <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] lg:col-span-7">
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+                <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
                   Penyaringan APKL &amp; Pemeringkatan USG
                 </h2>
                 <p className="mt-1 text-xs text-slate-500">
@@ -276,7 +293,7 @@ export function ArchitectureSection() {
           </div>
 
           <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] lg:col-span-5">
-            <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
               Pemilihan Solusi AHP (CR = 0,05) &amp; WDM
             </h2>
             <p className="mt-1 text-xs text-slate-500">

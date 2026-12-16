@@ -36,9 +36,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      suppressHydrationWarning
       className={`${instrumentSerif.variable} ${inter.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#f8fafc] text-[#0f172a] font-sans selection:bg-slate-900 selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-[#F4F8FC] text-[#0f172a] font-sans selection:bg-[#0a74b8] selection:text-white pb-20 md:pb-0"
+      >
         <STalentProvider>
           <EditorialNavbar />
           <div className="flex flex-1 flex-col">{children}</div>

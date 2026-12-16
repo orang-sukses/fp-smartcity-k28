@@ -1,0 +1,76 @@
+1
+00:00:02,000 --> 00:00:06,530
+Kota Semarang tumbuh pesat. Tapi, ada
+satu paradoks yang belum terjawab.
+
+2
+00:00:09,600 --> 00:00:17,065
+Indeks Pembangunan Manusianya mencapai 85,80 —
+sangat tinggi. Ekonominya tumbuh 6,49 persen.
+
+3
+00:00:18,400 --> 00:00:22,625
+Namun, tingkat pengangguran terbuka masih 5,65 persen.
+
+4
+00:00:22,675 --> 00:00:27,612
+Lebih dari 56 ribu jiwa — banyak
+di antaranya lulusan terdidik.
+
+5
+00:00:30,600 --> 00:00:38,032
+Inilah S-Talent AI: platform Smart Job Matching dan Talent
+Analytics berbasis kecerdasan buatan, untuk Kota Semarang.
+
+6
+00:00:40,200 --> 00:00:44,607
+Pencari kerja memverifikasi NIK Dukcapil,
+lalu keterampilannya diekstraksi otomatis.
+
+7
+00:00:45,100 --> 00:00:51,301
+Dalam kurang dari dua detik, algoritma Cosine Similarity menghitung
+Match Score terhadap setiap lowongan terverifikasi SKKNI.
+
+8
+00:00:51,900 --> 00:00:52,618
+94 persen.
+
+9
+00:00:52,668 --> 00:01:01,139
+Di atas ambang 75 persen, cukup satu klik untuk melamar
+— dan jadwal wawancara langsung dikirim lewat WhatsApp.
+
+10
+00:01:01,800 --> 00:01:09,489
+Di bawah 75 persen? Sistem tidak menolak. Ia mengarahkan
+ke pelatihan BLK Disnaker untuk menutup skill gap.
+
+11
+00:01:11,400 --> 00:01:20,933
+Bagi Pemerintah Kota, dashboard analitik memetakan 16 kecamatan secara spasial:
+konsentrasi pencari kerja, klaster industri, dan intervensi pelatihan.
+
+12
+00:01:21,400 --> 00:01:25,294
+Pilih Genuk, lalu simulasikan
+pencocokan talenta langsung dari peta.
+
+13
+00:01:26,600 --> 00:01:33,410
+Di sisi industri, mitra mengunggah lowongan terverifikasi
+dalam hitungan detik — langsung terindeks oleh mesin AI.
+
+14
+00:01:33,460 --> 00:01:35,937
+Link and match, bukan lagi sekadar slogan.
+
+15
+00:01:36,900 --> 00:01:50,037
+Terpilih lewat analisis AHP dengan skor 4,30, S-Talent AI berjalan di cloud
+yang aman: enkripsi AES-256, patuh UU PDP, dan ketersediaan 99,5 persen.
+
+16
+00:01:51,400 --> 00:01:58,737
+S-Talent AI. Mempertemukan talenta terdidik dengan
+peluang yang tepat — untuk Semarang yang lebih cerdas.

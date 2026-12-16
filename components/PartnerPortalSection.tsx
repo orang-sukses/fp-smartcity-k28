@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   ALL_SKILLS,
@@ -8,13 +9,12 @@ import {
 } from "@/lib/stalent-data";
 import {
   Award,
-  Building2,
   CalendarClock,
   CheckCircle2,
   GraduationCap,
   PlusCircle,
   ShieldCheck,
-  Sparkles,
+  TrendingUp,
 } from "lucide-react";
 
 interface PartnerPortalSectionProps {
@@ -74,16 +74,12 @@ export function PartnerPortalSection({
 
   return (
     <div className="space-y-8">
-      {/* Header */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6">
+      {/* Header (R-09: no redundant eyebrow pill above H1) */}
+      <header className="border-b border-[#DCE8F3] pb-7">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#0f172a] px-3 py-1 text-xs font-medium text-white">
-              <Building2 className="h-3.5 w-3.5 text-emerald-400" />
-              <span>Portal Industri (KADIN/Apindo), UMKM &amp; BKK Kampus</span>
-            </div>
-            <h1 className="mt-3 font-serif text-3xl font-normal tracking-tight text-[#0f172a] sm:text-4xl">
-              Unggah Lowongan Terverifikasi SKKNI &amp; Sinergi Link-and-Match
+          <div className="max-w-3xl">
+            <h1 className="text-3xl font-bold tracking-tight text-[#0F172A] sm:text-4xl">
+              Portal Mitra Industri, UMKM &amp; BKK Kampus Semarang
             </h1>
             <p className="mt-1.5 text-sm leading-[1.625] text-[hsl(215,25%,32%)]">
               Perusahaan mitra memperoleh{" "}
@@ -97,16 +93,27 @@ export function PartnerPortalSection({
               .
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
-            <p className="font-medium text-[hsl(215,25%,32%)]">
-              Target Mitra Tahun Ke-1
-            </p>
-            <p className="font-serif text-2xl font-normal text-[#0f172a]">
-              300+ Industri &amp; UMKM
-            </p>
+          <div className="flex items-center gap-3.5">
+            <div className="animate-float-slow hidden h-36 w-36 sm:block lg:h-44 lg:w-44">
+              <Image
+                src="/images/icon-mitra-blk.png"
+                alt="Ikon Portal Mitra Industri & BLK"
+                width={176}
+                height={176}
+                className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(10,116,184,0.18)]"
+              />
+            </div>
+            <div className="rounded-xl border border-[#DCE8F3] bg-white px-4 py-2.5 text-xs">
+              <p className="font-semibold text-[#0A74B8]">
+                Target Mitra Tahun Ke-1
+              </p>
+              <p className="text-xl font-bold text-[#0F172A]">
+                300+ Industri &amp; UMKM
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Form + Talent Ranking & Smart Partner */}
       <div className="grid gap-6 lg:grid-cols-12">
@@ -115,7 +122,7 @@ export function PartnerPortalSection({
           className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-6"
         >
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-serif text-2xl font-normal text-[#0f172a]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
               Unggah Lowongan Kerja Terverifikasi
             </h2>
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-[#0f172a]">
@@ -147,7 +154,7 @@ export function PartnerPortalSection({
                 placeholder="cth. Cloud Infrastructure Engineer"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-[#0f172a] focus:border-[#0f172a] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCE8F3] bg-[#F8FBFF] px-3 py-2 text-sm text-[#0F172A] focus-visible:border-[#0A74B8] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8]"
               />
             </div>
 
@@ -161,7 +168,7 @@ export function PartnerPortalSection({
                 placeholder="cth. PT Semarang Tech Sejahtera"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-[#0f172a] focus:border-[#0f172a] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCE8F3] bg-[#F8FBFF] px-3 py-2 text-sm text-[#0F172A] focus-visible:border-[#0A74B8] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8]"
               />
             </div>
           </div>
@@ -174,7 +181,7 @@ export function PartnerPortalSection({
               <select
                 value={kecamatan}
                 onChange={(e) => setKecamatan(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a] focus:border-[#0f172a] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCE8F3] bg-[#F8FBFF] px-2.5 py-2 text-xs font-medium text-[#0F172A] focus-visible:border-[#0A74B8] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8]"
               >
                 {KECAMATAN_LIST.map((k) => (
                   <option key={k.id} value={k.name}>
@@ -194,7 +201,7 @@ export function PartnerPortalSection({
                     e.target.value as "SMA/SMK" | "D3" | "S1" | "D3/S1"
                   )
                 }
-                className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-medium text-[#0f172a] focus:border-[#0f172a] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#DCE8F3] bg-[#F8FBFF] px-2.5 py-2 text-xs font-medium text-[#0F172A] focus-visible:border-[#0A74B8] focus-visible:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8]"
               >
                 <option value="SMA/SMK">SMA / SMK</option>
                 <option value="D3">Diploma (D3)</option>
@@ -227,10 +234,10 @@ export function PartnerPortalSection({
                     key={skill}
                     type="button"
                     onClick={() => toggleSkill(skill)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                       active
-                        ? "bg-[#0f172a] text-white"
-                        : "border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100"
+                        ? "bg-[#0A74B8] text-white"
+                        : "bg-[#EEF3F8] text-slate-600 hover:bg-[#E6F3FC] hover:text-[#0A74B8]"
                     }`}
                   >
                     {active ? "✓ " : "+ "}
@@ -243,7 +250,7 @@ export function PartnerPortalSection({
 
           <button
             type="submit"
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0f172a] px-6 py-3 text-[14px] font-medium text-white shadow-xs transition-all duration-200 hover:bg-slate-800 active:scale-[0.99]"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#0A74B8] px-6 py-3 text-[14px] font-semibold text-white shadow-[0_6px_18px_rgba(10,116,184,0.28)] transition-all duration-200 hover:bg-[#085f99] active:scale-[0.99]"
           >
             <PlusCircle className="h-4 w-4" />
             <span>Publikasikan Lowongan Terverifikasi</span>
@@ -251,24 +258,39 @@ export function PartnerPortalSection({
         </form>
 
         <div className="space-y-5 lg:col-span-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <div className="flex items-center gap-2 text-[#0f172a]">
-              <Award className="h-5 w-5" />
-              <h2 className="font-serif text-2xl font-normal">
-                Insentif Sertifikasi Smart Partner &amp; Talent Ranking
-              </h2>
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+            <div className="relative h-44 w-full overflow-hidden">
+              <Image
+                src="/images/live-semarang-jobfair.jpg"
+                alt="Kolaborasi Mitra Industri & Bursa Kerja Semarang"
+                width={720}
+                height={320}
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-[#0F172A]/20 to-transparent"
+              />
+              <span className="absolute bottom-3 left-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold text-[#0A74B8]">
+                Sertifikasi Smart Partner Pemkot Semarang
+              </span>
             </div>
-            <p className="mt-2 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
-              Untuk memitigasi risiko pasifnya industri swasta dalam memperbarui
-              lowongan, Pemkot Semarang memberikan sertifikasi{" "}
-              <span className="font-medium text-[#0f172a]">Smart Partner</span>,
-              kemudahan fasilitasi perizinan usaha, serta akses langsung ke daftar
-              kandidat berperingkat tertinggi (AI Talent Ranking) bebas lowongan fiktif.
-            </p>
+            <div className="p-6">
+              <div className="flex items-center gap-2 text-[#0f172a]">
+                <Award className="h-5 w-5" />
+                <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
+                  Insentif Smart Partner &amp; Talent Ranking
+                </h2>
+              </div>
+              <p className="mt-2 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
+                Mitra terverifikasi memperoleh{" "}
+                <span className="font-medium text-[#0f172a]">Smart Partner</span>,
+                kemudahan perizinan usaha, serta AI Talent Ranking bebas lowongan fiktif.
+              </p>
             <div className="mt-4 grid grid-cols-2 gap-3 text-xs">
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5">
                 <p className="text-[hsl(215,25%,32%)]">Lowongan Aktif Saat Ini</p>
-                <p className="mt-1 font-serif text-2xl font-normal text-[#0f172a]">
+                <p className="mt-1 text-2xl font-bold tabular-nums text-[#0F172A]">
                   {jobs.length} Posisi
                 </p>
               </div>
@@ -279,12 +301,13 @@ export function PartnerPortalSection({
                 </p>
               </div>
             </div>
+            </div>
           </div>
 
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
             <div className="flex items-center gap-2 text-[#0f172a]">
               <GraduationCap className="h-5 w-5" />
-              <h2 className="font-serif text-2xl font-normal">
+              <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
                 Kemitraan Perguruan Tinggi &amp; BKK SMK
               </h2>
             </div>
@@ -319,7 +342,7 @@ export function PartnerPortalSection({
       <div className="rounded-2xl border border-slate-200 bg-white p-6">
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-2xl font-normal tracking-tight text-[#0f172a]">
+            <h2 className="text-2xl font-bold tracking-tight text-[#0F172A]">
               Roadmap Implementasi 12 Bulan S-Talent AI
             </h2>
             <p className="mt-1 text-xs text-[hsl(215,25%,32%)]">
@@ -330,11 +353,16 @@ export function PartnerPortalSection({
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
-              Fase 1 • Bulan 1–4
-            </span>
-            <h3 className="mt-3 font-serif text-xl font-normal text-[#0f172a]">
+          <div className="rounded-xl border border-emerald-200 bg-emerald-50/35 p-5 transition-colors hover:border-emerald-300">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
+                Fase 1 • Bulan 1–4
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-emerald-700">
+                Fondasi &amp; Cloud
+              </span>
+            </div>
+            <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0F172A]">
               Pengembangan &amp; Integrasi Sistem
             </h3>
             <p className="mt-1.5 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
@@ -344,11 +372,16 @@ export function PartnerPortalSection({
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
-              Fase 2 • Bulan 5–7
-            </span>
-            <h3 className="mt-3 font-serif text-xl font-normal text-[#0f172a]">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition-colors hover:border-slate-300">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
+                Fase 2 • Bulan 5–7
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-slate-500">
+                Uji Coba &amp; Go-Live
+              </span>
+            </div>
+            <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0F172A]">
               Uji Coba, ToT &amp; Go-Live
             </h3>
             <p className="mt-1.5 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
@@ -359,11 +392,16 @@ export function PartnerPortalSection({
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
-              Fase 3 • Bulan 8–12
-            </span>
-            <h3 className="mt-3 font-serif text-xl font-normal text-[#0f172a]">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 transition-colors hover:border-slate-300">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#0f172a] px-3 py-0.5 text-[11px] font-medium text-white">
+                Fase 3 • Bulan 8–12
+              </span>
+              <span className="font-mono text-[11px] font-semibold text-slate-500">
+                Ekspansi &amp; AI
+              </span>
+            </div>
+            <h3 className="mt-3 text-xl font-bold tracking-tight text-[#0F172A]">
               Evaluasi, Retraining &amp; Ekspansi
             </h3>
             <p className="mt-1.5 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
@@ -378,9 +416,9 @@ export function PartnerPortalSection({
       {/* Long-term Vision Banner */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6">
         <div className="flex items-start gap-3">
-          <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-[#0f172a]" />
+          <TrendingUp className="mt-0.5 h-5 w-5 shrink-0 text-[#0A74B8]" aria-hidden="true" />
           <div>
-            <h3 className="font-serif text-xl font-normal text-[#0f172a]">
+            <h3 className="text-xl font-bold tracking-tight text-[#0F172A]">
               Visi Jangka Panjang: Semarang Raya (Kedungsepur) &amp; Predictive Workforce
             </h3>
             <p className="mt-1 text-xs leading-[1.625] text-[hsl(215,25%,32%)]">
