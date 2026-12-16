@@ -1,12 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import {
-  BadgeCheck,
-  Briefcase,
-  Map,
-} from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 
 const HERO_METRICS = [
   {
@@ -109,33 +104,6 @@ export function EditorialHero() {
           <span className="text-[#0A74B8]">Semarang</span>
           <br className="hidden sm:inline" /> dengan Masa Depan Karier
         </h1>
-
-        <p className="animate-fade-rise animate-delay-200 mx-auto mt-4 max-w-[660px] text-center text-[15px] font-normal leading-[1.65] text-slate-600 sm:text-[17px]">
-          Platform Smart Economy Kota Semarang berbasis{" "}
-          <span className="font-semibold text-[#0F172A]">
-            Cosine Similarity &amp; NLP
-          </span>
-          , pemetaan skill gap real-time, pelatihan vokasi BLK Disnaker, dan
-          analitik spasial 16 kecamatan untuk menekan pengangguran terdidik.
-        </p>
-
-        <div className="animate-fade-rise animate-delay-300 mt-7 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            href="/talenta"
-            className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#0A74B8] px-7 py-3 text-[15px] font-semibold text-white transition-colors hover:bg-[#085f99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8] focus-visible:ring-offset-2"
-          >
-            <Briefcase className="h-4 w-4" aria-hidden="true" />
-            <span>Mulai Simulasi AI Matching</span>
-          </Link>
-
-          <Link
-            href="/gis"
-            className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#CBE4F7] bg-white px-6 py-3 text-[15px] font-semibold text-[#0F172A] transition-colors hover:border-[#0A74B8] hover:text-[#0A74B8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A74B8] focus-visible:ring-offset-2"
-          >
-            <Map className="h-4 w-4 text-[#0A74B8]" aria-hidden="true" />
-            <span>Peta GIS 16 Kecamatan</span>
-          </Link>
-        </div>
       </div>
 
       {/* Bottom Executive Metrics Dock (flat surface-card, clean borders) */}
