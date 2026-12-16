@@ -32,7 +32,29 @@ const HERO_METRICS = [
 
 export function EditorialHero() {
   return (
-    <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#D5ECFE] via-[#EBF6FE] to-[#F4F8FC] pt-24 pb-10 sm:pt-28 sm:pb-12">
+    <section className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#D5ECFE] pt-24 pb-10 sm:pt-28 sm:pb-12">
+      {/* Cinematic Drone FPV Video Background (Tugu Muda Semarang) */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+      >
+        <source
+          src="/Footage%20Ikon%20Kota%20Semarang%20Tugumuda%20versi%20Cinematic%20Drone%20FPV.mp4"
+          type="video/mp4"
+        />
+      </video>
+
+      {/* Atmospheric Light Overlay for High Contrast Readability */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#E6F3FC]/75 via-[#F4F8FC]/55 to-[#F4F8FC]/92"
+      />
+
       {/* Static Scattered Transparent 3D Icons (Extra Large) */}
       <div
         aria-hidden="true"
